@@ -23,44 +23,20 @@
       border: 1px solid #E5DDD2;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
-
     @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
     @keyframes radarPulse {
-      0%, 100% {
-        transform: scale(0.95);
-        opacity: 0.55;
-      }
-      50% {
-        transform: scale(1.25);
-        opacity: 1;
-      }
+      0%, 100% { transform: scale(0.95); opacity: 0.55; }
+      50% { transform: scale(1.25); opacity: 1; }
     }
-
-    .anim-enter {
-      animation: cardEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .radar-dot {
-      animation: radarPulse 1.4s ease-in-out infinite;
-    }
-
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-thumb { background: #C9BFA9; border-radius: 9999px; }
+    .anim-enter { animation: cardEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .radar-dot { animation: radarPulse 1.4s ease-in-out infinite; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col max-w-md mx-auto bg-[#EFE8DE] relative overflow-x-hidden">
 
-  <!-- HEADER MINIMALISTA -->
   <header class="coastal-bg text-white px-5 pt-5 pb-5 rounded-b-3xl shadow-sm sticky top-0 z-30">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -92,10 +68,8 @@
     </div>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL (UNA SOLA COLUMNA) -->
   <main id="appMain" class="flex-1 px-4 py-5 space-y-4 pb-24">
 
-    <!-- ==================== SELECCIÓN INICIAL DE MODO ==================== -->
     <section id="view-mode-select" class="space-y-4 anim-enter">
       <div class="surface-card rounded-2xl p-5 space-y-4">
         <div class="space-y-1">
@@ -121,29 +95,27 @@
         </button>
       </div>
 
-      <!-- PRÓXIMAMENTE (MOTO, DELIVERY Y CARGA) -->
       <div class="surface-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Próximamente en Sautgoo</h2>
           <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFB703]/20 text-amber-900">Pronto</span>
         </div>
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="p-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] transition hover:-translate-y-0.5">
+          <div class="p-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]">
             <p class="text-xs font-extrabold text-slate-800">Moto</p>
             <p class="text-[10px] text-slate-500 mt-0.5">Traslados ágiles</p>
           </div>
-          <div class="p-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] transition hover:-translate-y-0.5">
+          <div class="p-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]">
             <p class="text-xs font-extrabold text-slate-800">Delivery</p>
             <p class="text-[10px] text-slate-500 mt-0.5">Compras y envíos</p>
           </div>
-          <div class="p-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] transition hover:-translate-y-0.5">
+          <div class="p-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]">
             <p class="text-xs font-extrabold text-slate-800">Carga</p>
             <p class="text-[10px] text-slate-500 mt-0.5">Bultos y mudanzas</p>
           </div>
         </div>
       </div>
 
-      <!-- ACCESO DISCRETO ADMIN (PIN 0708) -->
       <div class="pt-2 flex justify-center">
         <button type="button" onclick="openAdminGate()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-3 py-1.5 rounded-xl transition">
           Acceso Admin
@@ -151,7 +123,6 @@
       </div>
     </section>
 
-    <!-- ==================== MODAL PIN ADMIN ==================== -->
     <section id="view-admin-pin" class="hidden anim-enter">
       <div class="surface-card rounded-2xl p-5 space-y-4">
         <div class="space-y-1">
@@ -160,17 +131,12 @@
         </div>
         <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Clave de 4 dígitos" class="w-full px-4 py-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-sm font-bold tracking-widest focus:outline-none focus:border-[#0077B6]" />
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="cancelAdminGate()" class="py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">
-            Volver
-          </button>
-          <button type="button" onclick="verifyAdminPin()" class="py-3 rounded-xl coastal-bg text-white font-extrabold text-xs active:scale-95 transition">
-            Entrar
-          </button>
+          <button type="button" onclick="cancelAdminGate()" class="py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">Volver</button>
+          <button type="button" onclick="verifyAdminPin()" class="py-3 rounded-xl coastal-bg text-white font-extrabold text-xs active:scale-95 transition">Entrar</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VISTA PASAJERO ==================== -->
     <section id="view-passenger" class="hidden space-y-4 anim-enter">
       <div id="pass-tab-home" class="space-y-4">
         <div class="surface-card rounded-2xl p-4 space-y-3">
@@ -187,7 +153,6 @@
           </div>
         </div>
 
-        <!-- Viaje Activo -->
         <div id="activeTripCard" class="hidden surface-card rounded-2xl p-4 border-2 border-[#0077B6] space-y-3 anim-enter">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800" id="tripStatusPillWrap">
@@ -197,9 +162,7 @@
             <span id="tripFareDisplay" class="text-lg font-extrabold text-[#0077B6]">$0.00</span>
           </div>
 
-          <p id="tripSearchingHint" class="text-xs text-slate-500">
-            Tu solicitud ya está visible para los conductores disponibles en Higuerote y Barlovento.
-          </p>
+          <p id="tripSearchingHint" class="text-xs text-slate-500">Tu solicitud ya está visible para los conductores disponibles en Higuerote y Barlovento.</p>
 
           <div class="bg-[#F6F3EE] p-3 rounded-xl space-y-1.5 text-xs">
             <p><span class="text-slate-500">Origen:</span> <strong id="activeOrigin" class="text-slate-900"></strong></p>
@@ -208,7 +171,6 @@
             <p id="activePayInfo" class="text-[11px] font-semibold text-[#0077B6]"></p>
           </div>
 
-          <!-- Información completa del conductor al aceptar -->
           <div id="assignedDriverBox" class="hidden space-y-3 pt-2 border-t border-slate-100 anim-enter">
             <div class="flex items-start justify-between gap-2">
               <div>
@@ -224,40 +186,29 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="shareTripWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs active:scale-95 transition">
-                Compartir viaje
-              </button>
-              <a id="callDriverBtn" href="#" target="_blank" class="py-2.5 px-3 rounded-xl bg-[#F6F3EE] text-[#0077B6] font-bold text-xs text-center border border-[#E5DDD2] active:scale-95 transition">
-                WhatsApp chofer
-              </a>
+              <button type="button" onclick="shareTripWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs active:scale-95 transition">Compartir viaje</button>
+              <a id="callDriverBtn" href="#" target="_blank" class="py-2.5 px-3 rounded-xl bg-[#F6F3EE] text-[#0077B6] font-bold text-xs text-center border border-[#E5DDD2] active:scale-95 transition">WhatsApp chofer</a>
             </div>
           </div>
 
-          <button type="button" onclick="cancelPassengerTrip()" class="w-full py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs border border-rose-200 active:scale-[0.98] transition">
-            Cancelar viaje
-          </button>
+          <button type="button" onclick="cancelPassengerTrip()" class="w-full py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs border border-rose-200 active:scale-[0.98] transition">Cancelar viaje</button>
         </div>
 
-        <!-- Formulario Pedir Viaje -->
         <div id="requestTripBox" class="surface-card rounded-2xl p-4 space-y-3.5">
           <h2 class="text-base font-extrabold text-slate-900">¿A dónde vas hoy?</h2>
-
           <div class="space-y-3">
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Punto de recogida</label>
               <select id="originSelect" onchange="calculateFare()" class="w-full px-3.5 py-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-sm font-medium focus:outline-none focus:border-[#0077B6]"></select>
             </div>
-
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Destino</label>
               <select id="destSelect" onchange="calculateFare()" class="w-full px-3.5 py-3 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-sm font-medium focus:outline-none focus:border-[#0077B6]"></select>
             </div>
-
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Punto de referencia</label>
               <input id="tripReference" type="text" placeholder="Ej. Frente al CC Cabo Mall, entrada del CDI..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-sm focus:outline-none focus:border-[#0077B6]" />
             </div>
-
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Método de pago</label>
               <select id="paymentMethod" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-sm font-medium">
@@ -267,7 +218,6 @@
                 <option value="Binance / USDT">Binance / USDT</option>
               </select>
             </div>
-
             <div class="bg-[#F6F3EE] border border-[#E5DDD2] rounded-xl p-3 flex items-center justify-between">
               <span class="text-xs font-bold text-slate-600">Tarifa estimada</span>
               <div class="text-right">
@@ -276,77 +226,50 @@
               </div>
             </div>
           </div>
-
-          <button id="btnRequestRide" type="button" onclick="requestRide()" class="w-full py-3.5 rounded-2xl coastal-bg text-white font-extrabold text-sm shadow-md active:scale-[0.98] transition">
-            Pedir Sautgoo ahora
-          </button>
+          <button id="btnRequestRide" type="button" onclick="requestRide()" class="w-full py-3.5 rounded-2xl coastal-bg text-white font-extrabold text-sm shadow-md active:scale-[0.98] transition">Pedir Sautgoo ahora</button>
         </div>
 
-        <!-- Calificación al finalizar -->
         <div id="ratingModal" class="hidden surface-card rounded-2xl p-4 border-2 border-[#FFB703] space-y-3 text-center anim-enter">
           <h3 class="text-base font-extrabold text-slate-900">¡Llegaste a tu destino!</h3>
           <p class="text-xs text-slate-500">Califica a <strong id="rateDriverName"></strong></p>
           <div class="flex justify-center gap-3 text-2xl" id="starButtons">
-            <button type="button" onclick="setRating(1)" class="star-btn text-[#FFB703] transition active:scale-110">★</button>
-            <button type="button" onclick="setRating(2)" class="star-btn text-[#FFB703] transition active:scale-110">★</button>
-            <button type="button" onclick="setRating(3)" class="star-btn text-[#FFB703] transition active:scale-110">★</button>
-            <button type="button" onclick="setRating(4)" class="star-btn text-[#FFB703] transition active:scale-110">★</button>
-            <button type="button" onclick="setRating(5)" class="star-btn text-[#FFB703] transition active:scale-110">★</button>
+            <button type="button" onclick="setRating(1)" class="star-btn text-[#FFB703]">★</button>
+            <button type="button" onclick="setRating(2)" class="star-btn text-[#FFB703]">★</button>
+            <button type="button" onclick="setRating(3)" class="star-btn text-[#FFB703]">★</button>
+            <button type="button" onclick="setRating(4)" class="star-btn text-[#FFB703]">★</button>
+            <button type="button" onclick="setRating(5)" class="star-btn text-[#FFB703]">★</button>
           </div>
           <input id="rateComment" type="text" placeholder="Comentario opcional" class="w-full px-3.5 py-2 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-xs" />
-          <button type="button" onclick="submitRating()" class="w-full py-2.5 rounded-xl bg-[#FFB703] text-slate-900 font-extrabold text-xs active:scale-[0.98] transition">
-            Enviar calificación
-          </button>
+          <button type="button" onclick="submitRating()" class="w-full py-2.5 rounded-xl bg-[#FFB703] text-slate-900 font-extrabold text-xs">Enviar calificación</button>
         </div>
 
-        <!-- Próximamente -->
         <div class="surface-card rounded-2xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Próximamente</h3>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFB703]/20 text-amber-900">Pronto</span>
           </div>
           <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="p-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]">
-              <p class="text-xs font-extrabold text-slate-800">Moto</p>
-              <p class="text-[10px] text-slate-500">Rápido</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]">
-              <p class="text-xs font-extrabold text-slate-800">Delivery</p>
-              <p class="text-[10px] text-slate-500">Envíos</p>
-            </div>
-            <div class="p-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]">
-              <p class="text-xs font-extrabold text-slate-800">Carga</p>
-              <p class="text-[10px] text-slate-500">Bultos</p>
-            </div>
+            <div class="p-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]"><p class="text-xs font-extrabold text-slate-800">Moto</p><p class="text-[10px] text-slate-500">Rápido</p></div>
+            <div class="p-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]"><p class="text-xs font-extrabold text-slate-800">Delivery</p><p class="text-[10px] text-slate-500">Envíos</p></div>
+            <div class="p-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2]"><p class="text-xs font-extrabold text-slate-800">Carga</p><p class="text-[10px] text-slate-500">Bultos</p></div>
           </div>
         </div>
       </div>
 
-      <!-- Pestaña Historial Pasajero -->
       <div id="pass-tab-trips" class="hidden space-y-3 anim-enter">
         <div class="surface-card rounded-2xl p-4 space-y-3">
           <h3 class="text-sm font-extrabold text-slate-900">Tus viajes recientes</h3>
-          <div id="passengerHistoryList" class="space-y-2.5 text-xs text-slate-600">
-            <p class="text-slate-400 text-center py-4">Aún no hay viajes completados.</p>
-          </div>
+          <div id="passengerHistoryList" class="space-y-2.5 text-xs text-slate-600"><p class="text-slate-400 text-center py-4">Aún no hay viajes completados.</p></div>
         </div>
       </div>
 
-      <!-- Barra Inferior Pasajero -->
       <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-[#E5DDD2] px-6 py-2.5 flex justify-around items-center z-30">
-        <button type="button" onclick="switchPassSubtab('home')" id="ptab-home" class="text-xs font-extrabold text-[#0077B6] transition">
-          Inicio
-        </button>
-        <button type="button" onclick="switchPassSubtab('trips')" id="ptab-trips" class="text-xs font-semibold text-slate-400 transition">
-          Viajes
-        </button>
-        <button type="button" onclick="resetMode()" class="text-xs font-semibold text-slate-400 transition">
-          Salir
-        </button>
+        <button type="button" onclick="switchPassSubtab('home')" id="ptab-home" class="text-xs font-extrabold text-[#0077B6]">Inicio</button>
+        <button type="button" onclick="switchPassSubtab('trips')" id="ptab-trips" class="text-xs font-semibold text-slate-400">Viajes</button>
+        <button type="button" onclick="resetMode()" class="text-xs font-semibold text-slate-400">Salir</button>
       </nav>
     </section>
 
-    <!-- ==================== VISTA CONDUCTOR ==================== -->
     <section id="view-driver" class="hidden space-y-4 anim-enter">
       <div class="surface-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
@@ -354,13 +277,35 @@
             <p class="text-[11px] font-bold uppercase tracking-wider text-[#0077B6]">Conductor</p>
             <h2 id="driverSessionTitle" class="text-base font-extrabold text-slate-900">Tu perfil</h2>
           </div>
-          <button id="btnLogoutDriverAccount" type="button" onclick="clearSavedDriver()" class="hidden text-[11px] font-bold text-rose-600 underline">
-            Cerrar sesión
-          </button>
+          <button id="btnLogoutDriverAccount" type="button" onclick="clearSavedDriver()" class="hidden text-[11px] font-bold text-rose-600 underline">Cerrar sesión</button>
         </div>
 
-        <!-- Perfil privado del conductor guardado en este teléfono -->
         <div id="savedDriverCard" class="hidden bg-[#F6F3EE] p-3.5 rounded-xl border border-[#E5DDD2] space-y-2 anim-enter">
           <div class="flex items-center justify-between">
             <div>
-              <p id="drvCardName" class="text-sm fo
+              <p id="drvCardName" class="text-sm font-extrabold text-slate-900"></p>
+              <p id="drvCardCar" class="text-xs text-slate-600"></p>
+              <p id="drvCardPhone" class="text-[11px] text-slate-500"></p>
+            </div>
+            <span id="drvCardPlate" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs font-bold"></span>
+          </div>
+          <p id="drvCardStatus" class="text-xs font-bold"></p>
+          <p id="drvCardDue" class="text-[11px] text-slate-500"></p>
+        </div>
+
+        <div id="driverOnboardingBox" class="space-y-3">
+          <div class="space-y-2.5">
+            <p class="text-xs font-bold text-[#0077B6]">Registra tu perfil de conductor</p>
+            <p class="text-[11px] text-slate-500">Quedará guardado en este teléfono al recargar la página.</p>
+            <input id="regDriverName" type="text" placeholder="Nombre y apellido" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-xs" />
+            <input id="regDriverPhone" type="tel" placeholder="WhatsApp (ej. 0412...)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-xs" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="regDriverCar" type="text" placeholder="Carro (ej. Yaris)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-xs" />
+              <input id="regDriverPlate" type="text" placeholder="Placa" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F3EE] border border-[#E5DDD2] text-xs uppercase" />
+            </div>
+            <button type="button" onclick="registerDriver()" class="w-full py-3 rounded-xl coastal-bg text-white font-extrabold text-xs active:scale-[0.98] transition">Guardar y entrar como conductor</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="driverCurrentTripBox" clas
