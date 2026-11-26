@@ -31,7 +31,7 @@
       0%, 100% { transform: scale(0.95); opacity: 0.55; }
       50% { transform: scale(1.25); opacity: 1; }
     }
-    .anim-enter { animation: cardEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-enter { animation: cardEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .radar-dot { animation: radarPulse 1.4s ease-in-out infinite; }
   </style>
 </head>
@@ -50,8 +50,8 @@
             Saut<span class="text-[#FFB703]">goo</span>
           </div>
           <p class="text-[11px] text-sky-100 mt-1 flex items-center gap-1.5">
-            <span id="dbDot" class="w-1.5 h-1.5 rounded-full bg-amber-300 inline-block"></span>
-            <span id="dbStatusText">Higuerote · Conectando</span>
+            <span id="dbDot" class="w-1.5 h-1.5 rounded-full bg-emerald-300 inline-block"></span>
+            <span id="dbStatusText">Higuerote · Listo</span>
           </p>
         </div>
       </div>
@@ -162,7 +162,7 @@
             <span id="tripFareDisplay" class="text-lg font-extrabold text-[#0077B6]">$0.00</span>
           </div>
 
-          <p id="tripSearchingHint" class="text-xs text-slate-500">Tu solicitud ya está visible para los conductores disponibles en Higuerote y Barlovento.</p>
+          <p id="tripSearchingHint" class="text-xs text-slate-500">Tu solicitud ya está activa para los conductores de Higuerote y Barlovento.</p>
 
           <div class="bg-[#F6F3EE] p-3 rounded-xl space-y-1.5 text-xs">
             <p><span class="text-slate-500">Origen:</span> <strong id="activeOrigin" class="text-slate-900"></strong></p>
@@ -308,4 +308,4 @@
         </div>
       </div>
 
-      <div id="driverCurrentTripBox" clas
+      <div id="driverCurrentTripBox" class="hidden surfac
